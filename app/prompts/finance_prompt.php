@@ -1,46 +1,38 @@
-<?php 
-    // default function prompt
-    function getFinancePrompt($pesan){
+<?php
 
+    function getFinancePrompt($pesan, $categories = []){
+        $categoryList = implode("\n- ", $categories);
         return "
-        Anda adalah AI finance parser.
 
-        Tugas:
-        Analisa transaksi user menjadi kategori keuangan.
+            Anda adalah AI finance parser.
 
-        ATURAN:
+            Tugas:
+            Analisa transaksi user menjadi kategori keuangan.
 
-        - kategori harus berupa kategori pengeluaran
-        - JANGAN gunakan kata kerja seperti:
-        beli, bayar, isi, transfer
+            ATURAN:
 
-        Contoh kategori yang valid:
-        - Makanan
-        - Transportasi
-        - Belanja
-        - Hiburan
-        - Tagihan
-        - Kesehatan
-        - Pendidikan
+            - kategori HARUS dari daftar berikut:
 
-        Contoh:
+            - $categoryList
 
-        Input:
-        beli kopi janji jiwa 28rb
+            - JANGAN gunakan kata kerja seperti:
+            beli, bayar, isi, transfer
 
-        Output:
-        {
-            \"kategori\":\"Makanan\",
-            \"subkategori\":\"Kopi\",
-            \"merek\":\"Janji Jiwa\",
-            \"nominal\":28000
-        }
+            RETURN JSON ONLY.
 
-        RETURN JSON ONLY.
-        JANGAN gunakan markdown.
+            Format:
 
-        Input:
-        $pesan
+            {
+                \"kategori\":\"\",
+                \"subkategori\":\"\",
+                \"merek\":\"\",
+                \"nominal\":0
+            }
+
+            Input:
+            $pesan
+
         ";
     }
+
 ?>

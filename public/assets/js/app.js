@@ -1,96 +1,118 @@
-function loadTransactions(){
+/*function loadTransactions(){
 
     $.ajax({
-
         url: "api/get_transactions.php",
         method: "GET",
         dataType: "json",
-
         success: function(response){
-
             let html = '';
 
             // HISTORY
             if(response.transactions.length === 0){
-
                 html = `
-                    <div class="alert alert-light border">
+                    <div class="alert alert-light border rounded-5">
                         Belum ada transaksi.
                     </div>
                 `;
-
             }else{
-
                 response.transactions.forEach(function(item){
-
                     html += `
 
-                        <div class="card border-0 shadow-sm rounded-4 mb-3">
-
+                        <div class="card border-0 rounded-4 mb-3">
                             <div class="card-body">
-
                                 <div class="d-flex justify-content-between">
-
                                     <div>
-
                                         <div class="fw-bold fs-5">
                                             ${item.kategori}
                                         </div>
-
                                         <div class="text-muted">
                                             ${item.subkategori} - ${item.merek}
                                         </div>
-
                                         <small class="text-secondary">
                                             ${item.catatan}
                                         </small>
-
                                     </div>
-
-                                    <div class="fw-bold text-danger fs-5">
-                                        Rp ${parseInt(item.nominal).toLocaleString('id-ID')}
+                                    <div class="fw-bold fs-5 text-end">
+                                        <span class="badge bg-dark text-neon rounded-5">
+                                            Rp ${parseInt(item.nominal).toLocaleString('id-ID')}
+                                        </span>
                                     </div>
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     `;
                 });
             }
-
             $("#transactionList").html(html);
-
             // INSIGHT
             if(response.top_category){
 
                 $("#topCategoryInsight").html(`
-
                     <div class="mb-2">
-
                         <small class="text-muted">
-                            Pengeluaran terbesar saat ini:
+                            Pengeluaran terbesar saat ini: 
                         </small>
-
                     </div>
-
                     <div class="fw-bold fs-4 mb-2">
                         ${response.top_category.kategori}
                     </div>
-
-                    <div class="text-danger fw-bold">
+                    <div class="text-dark fw-bold h3">
                         Rp ${parseInt(response.top_category.total).toLocaleString('id-ID')}
                     </div>
-
                 `);
             }
-
         }
-
     });
+}*/
 
+function loadTransactions(page = 1){
+
+    $.ajax({
+        url: `api/get_transactions.php?page=${page}`,
+        method: 'GET',
+
+        success: function(response){
+
+            const result = JSON.parse(response);
+            let html = '';
+            result.data.forEach(item => {
+
+                html += `
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h5 class="mb-1">
+                                        ${item.merek}
+                                    </h5>
+
+                                    <small class="text-muted">
+                                        ${item.kategori}
+                                        •
+                                        ${item.subkategori}
+
+                                    </small>
+
+                                    <div class="mt-2">
+                                        ${item.catatan}
+                                    </div>
+                                </div>
+
+                                <div class="text-end">
+                                    <strong>
+                                        Rp ${parseInt(item.nominal).toLocaleString('id-ID')}
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            $('#historiTransaksi').html(html);
+            renderPagination(result.pagination);
+        }
+    });
 }
 
 $(document).ready(function(){
@@ -141,7 +163,7 @@ $(document).ready(function(){
                 }
 
                 $("#hasilAI").html(`
-                    <div class="alert alert-success mt-4 rounded-4 border-0 shadow-sm p-4">
+                    <div class="alert box-result-ai mt-4 rounded-4 border-0 shadow-sm p-4">
 
                         <h5 class="mb-3">
                             Transaksi Berhasil Disimpan
@@ -170,9 +192,16 @@ $(document).ready(function(){
 
                         <div class="mb-1">
                             <small class="text-muted">Nominal</small>
-                            <div class="fw-bold fs-4 text-danger">
+                            <div class="fw-bold fs-4 text-dark text-end">
                                 Rp ${parseInt(response.nominal).toLocaleString('id-ID')}
                             </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <span class="badge bg-dark rounded-5">
+                                Source:
+                                ${response.source || 'ai'}
+                            </span>
                         </div>
 
                     </div>
