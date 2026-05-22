@@ -116,11 +116,12 @@ $kategori = $json['kategori'] ?? '';
 $subkategori = $json['subkategori'] ?? '';
 $merek = $json['merek'] ?? '';
 $nominal = $json['nominal'] ?? 0;
+$sumberDana = $json['sumber_dana'] ?? '';
 
 mysqli_query($conn, "INSERT INTO transaksi
-(kategori, subkategori, merek, nominal, catatan)
+(kategori, subkategori, merek, nominal, catatan, sumber_dana)
 VALUES
-('$kategori','$subkategori','$merek','$nominal','$pesan')");
+('$kategori','$subkategori','$merek','$nominal','$pesan','$sumberDana')");
 
 mysqli_query($conn, "INSERT INTO ai_logs
 (user_input, ai_response)

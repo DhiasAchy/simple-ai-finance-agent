@@ -17,7 +17,8 @@ class TransactionService {
             "subkategori" => $data['subkategori'] ?? '',
             "merek" => $data['merek'] ?? '',
             "nominal" => $data['nominal'] ?? 0,
-            "catatan" => $pesan
+            "catatan" => $pesan,
+            "sumber_dana" => $data['sumber_dana'] ?? null,
         ];
 
         $this->repository->saveTransaction($saveData);

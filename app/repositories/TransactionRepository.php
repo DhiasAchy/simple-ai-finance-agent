@@ -12,17 +12,18 @@ class TransactionRepository {
 
         $stmt = $this->conn->prepare(
             "INSERT INTO transaksi
-            (kategori, subkategori, merek, nominal, catatan)
-            VALUES (?, ?, ?, ?, ?)"
+            (kategori, subkategori, merek, nominal, catatan, sumber_dana)
+            VALUES (?, ?, ?, ?, ?, ?)"
         );
 
         $stmt->bind_param(
-            "sssis",
+            "sssiss",
             $data['kategori'],
             $data['subkategori'],
             $data['merek'],
             $data['nominal'],
-            $data['catatan']
+            $data['catatan'],
+            $data['sumber_dana']
         );
 
         return $stmt->execute();

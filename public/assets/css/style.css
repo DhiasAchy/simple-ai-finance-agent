@@ -1,3 +1,37 @@
+.bg-green {
+    background-color: #30e48d;
+}
+
+.bg-gray {
+    background-color: #ebebeb;
+}
+
 .box-result-ai {
     background: #bcf601;
+}
+
+.text-neon {
+    color: #cef62e;
+}
+
+.text-gray {
+    color: #d8d8d8;
+}
+
+body,
+input,
+button {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.pagination-circle {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+}
+
+#pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
 }
